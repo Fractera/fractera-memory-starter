@@ -14,4 +14,4 @@ Format, one line per item, address first:
 ```
 - `<path or page>` — <what is missing> · <why it is not done; the person's word if any> · <date>
 ```
-- Step 4 left: prebuild RC=1 on `check:skill-process` — take template v0.1.100's `scripts/check-skill-process.mjs` (two groups, ceiling 28,000), remove `.claude/skills/messenger-skills/` and the `use-h2a` row of `.claude/skills/README.md`; waits for the core's word.
+- Step 4 left: prebuild RC=1 on `check:skill-process` — take template v0.1.100's `scripts/check-skill-process.mjs` (two groups, ceiling 28,000), remove the old messenger skill group and the `use-h2a` row of `.claude/skills/README.md`; waits for the core's word.
