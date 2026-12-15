@@ -100,6 +100,8 @@ const PUBLIC_API_PREFIXES = [
   // 518-7: поиск по страницам отзывов — то же, что и так видно в списке `/reviews`. Запись (POST, DELETE) стережёт сам обработчик:
   // ключ элемента или вход архитектора.
   "/api/reviews",
+  // 978: the core clears a deleted element's place in the memory — the handler opens only to the node's data key, 404 from the tunnel.
+  "/api/memory-element",
 ];
 
 // Non-content root pages that live at the ROOT and never take a language prefix

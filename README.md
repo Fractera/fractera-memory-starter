@@ -49,6 +49,15 @@ and sees everything.
 
 Addresses, not verbs: `GET /v1/state` (who and where I am) · `GET /v1/sources` (who has written to me) · `GET`/`DELETE /v1/journal` ·
 `GET /v1/signals` (what people said about the answers) · `GET /v1/objects/{id}` and `/file` · `GET /v1/contract` · `GET /v1/health`.
+
+**When an element is deleted (node step 978).** `GET /api/memory-element?element=<id>` → `{ok, element, held: {count, bytes, files,
+rows}}`, nothing changed; `DELETE` → the same under `removed`. It removes what the memory itself keeps of that element: the files
+`<name>--<id>.<ext>` of its data folder (`memory-log--<id>.md`, `graph-labels--<id>.json`, any later per-space file) and its rows of
+`messages_that_came_into_memory` (`space = <id>`) with their links and registry rows. The graph space `memory-<id>` and the vector
+collections `…--<id>` belong to the graph and vectors elements — their own doors. The node's data key only (`X-Data-Secret`; an
+element's key → 403 `node-key-only`, none → 401 `no-key`), 404 through the tunnel; `element` matches `^[a-z][a-z0-9]{4,23}$` (else 400
+`bad-element`), and `node`, `build`, `core`, `memory` are refused (400 `reserved-element`): the architect's own memory is never
+touched. Test: `npm run test:memory-element`.
 `POST /v1` with only `text` — memory picks the verb itself and says how it read the words in the first line.
 
 ```js

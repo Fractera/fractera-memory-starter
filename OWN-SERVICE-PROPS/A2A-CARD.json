@@ -216,6 +216,60 @@
               "callers": [
                 "*"
               ]
+            },
+            {
+              "skill": "memory-element",
+              "protocol": "http",
+              "method": "GET",
+              "path": "/api/memory-element",
+              "key": "X-Data-Secret",
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "held": {
+                  "count": 2,
+                  "bytes": 1570
+                }
+              },
+              "errors": {
+                "400": "bad-element · reserved-element",
+                "401": "no-key",
+                "403": "node-key-only",
+                "502": "store-unreachable"
+              },
+              "callers": [
+                "core"
+              ],
+              "input": {
+                "element": "dqtfc"
+              }
+            },
+            {
+              "skill": "memory-element",
+              "protocol": "http",
+              "method": "DELETE",
+              "path": "/api/memory-element",
+              "key": "X-Data-Secret",
+              "output": {
+                "ok": true,
+                "element": "dqtfc",
+                "removed": {
+                  "count": 2,
+                  "bytes": 1570
+                }
+              },
+              "errors": {
+                "400": "bad-element · reserved-element",
+                "401": "no-key",
+                "403": "node-key-only",
+                "502": "store-unreachable"
+              },
+              "callers": [
+                "core"
+              ],
+              "input": {
+                "element": "dqtfc"
+              }
             }
           ],
           "consumes": [
@@ -537,6 +591,25 @@
       ],
       "examples": [
         "Right, but one line would do"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "memory-element",
+      "name": "An element's place in the memory",
+      "description": "what the memory holds of one element of the node (GET) and clearing it when the core deletes that element (DELETE): its journal, its label index and its rows; not the graph space or the vectors — their owners' doors. Not over A2A: an HTTP door — /api/memory-element (extension https://fractera.ai/a2a/ext/node/v1, «doors»); the node's data key only",
+      "tags": [
+        "memory",
+        "delete",
+        "http-door"
+      ],
+      "examples": [
+        "clear the memory of the deleted element dqtfc"
       ],
       "inputModes": [
         "application/json"
