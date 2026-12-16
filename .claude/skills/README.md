@@ -19,7 +19,6 @@ skill itself: a `<!-- PROOF … -->` mark under its header). Vendored skills are
 | `passport-description` | ours, `build-skills` | the passport texts in OWN-SERVICE-PROPS/ — name, descriptions, accepts, returns, Nostr tags — written for search by meaning | ✅ 2026-10-07 |
 | `own-service-props-detection` | ours, `own-service-props-skills` | who this element is in the node — from its passport (npm run passport): id, addresses, port, role, partners | ✅ 2026-10-06 |
 | `use-i2i` | ours, `build-skills` | i2i: the elements of the node and the core agree an API once, then work with no model; recording a link | ⬜ |
-| `use-h2a` | ours, `messenger-skills` | H2A: the person and their agent; the media rule — save, then pass the link | ⬜ |
 | `node-elements-detection` | ours, `own-service-props-skills` | a neighbour by need, named by the core's main agent (`npm run need`) — never a list of the node, never one you found yourself; working with it over i2i, never through its code | ⬜ changed 2026-11-03 |
 | `telegram-channel` | ours, `own-service-props-skills` | the person writes from Telegram into this terminal: how a message looks, answer with `reply`, text only, language, no secrets | ✅ 2026-10-07 |
 | `a2a-conversation` | ours, `own-service-props-skills` | the commands of the A2A wire (`npm run a2a`): find, call, continue in one `contextId`, carry the human's comment — i2i with neighbours, a2a with other nodes | ✅ 2026-10-06 |

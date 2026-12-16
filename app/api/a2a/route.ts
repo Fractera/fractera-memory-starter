@@ -1,10 +1,10 @@
 // @api answer agent-to-agent JSON-RPC calls from neighbours holding the node key
-import { timingSafeEqual } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
 import { rpcError } from "@/lib/a2a/endpoint"
 import { handleA2A } from "@/lib/a2a/sdk-server"
 import { hiddenFrom } from "@/lib/a2a/boundary"
 import { describeCall, logCall } from "@/lib/a2a/log"
+import { NEED_KEY, nodeKeyOk } from "@/lib/node-key"
 
 // КОНЕЧНАЯ ТОЧКА A2A (привязка JSON-RPC, A2A v1.0) — объявлена в визитке `supportedInterfaces` (`/.well-known/agent-card.json`).
 // Логика — официальный SDK A2A (`lib/a2a/sdk-server.ts`, исполнитель `lib/a2a/executor.ts`). Здесь: версия протокола (`A2A-Version`, §3.2.6 — без заголовка клиент считается 0.3, её здесь
@@ -12,14 +12,6 @@ import { describeCall, logCall } from "@/lib/a2a/log"
 export const dynamic = "force-dynamic"
 
 const JSON_HEADERS = { "Content-Type": "application/json", "Cache-Control": "no-store" }
-
-function keyOk(given: string | null): boolean {
-  const expected = process.env.SETTINGS_SECRET ?? ""
-  if (!expected || !given) return false
-  const a = Buffer.from(given)
-  const b = Buffer.from(expected)
-  return a.length === b.length && timingSafeEqual(a, b)
-}
 
 export async function POST(req: NextRequest) {
   // Каждый исход — и отказ — уходит в журнал узла (шаг узла 408): «до элемента не дозвались» лента обязана показать.
@@ -42,8 +34,9 @@ export async function POST(req: NextRequest) {
   if (hiddenFrom(req.headers)) {
     return reply(rpcError(id, -32000, "Forbidden: this element serves only its own node", "NOT_VISIBLE_OUTSIDE_NODE", "fractera.ai"), { status: 403, headers: JSON_HEADERS })
   }
-  if (!keyOk(req.headers.get("x-node-key"))) {
-    return reply(rpcError(id, -32000, "Unauthenticated: send the node key in the X-Node-Key header", "UNAUTHENTICATED", "fractera.ai"), {
+  // 922-4: the node key, or a neighbour's own element key (loopback only) — `lib/node-key.ts`.
+  if (!nodeKeyOk(req.headers.get("x-node-key"), req.headers)) {
+    return reply(rpcError(id, -32000, NEED_KEY, "UNAUTHENTICATED", "fractera.ai"), {
       status: 401, headers: { ...JSON_HEADERS, "WWW-Authenticate": 'ApiKey header="X-Node-Key"' },
     })
   }

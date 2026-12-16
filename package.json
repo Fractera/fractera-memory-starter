@@ -94,7 +94,8 @@
     "check:shadcn-parts": "node scripts/check-shadcn-parts.mjs",
     "test:shadcn-parts": "node scripts/check-shadcn-parts.test.mjs",
     "browser": "node scripts/browser.mjs",
-    "test:memory-element": "node lib/memory/element-purge.test.mjs"
+    "test:memory-element": "node lib/memory/element-purge.test.mjs",
+    "test:node-caller": "node lib/node-caller.test.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",
