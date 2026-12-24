@@ -60,7 +60,7 @@ In spring you mention a dentist your friend praises. In autumn you ask "who was 
 
 An agent is worth having when it knows you after a month. Such memory cannot live inside one app, so it is a service of the node with a closed space for each app and a view of everything for you.
 
-## Claude Code lives inside: finish it for yourself
+## A Claude Code agent lives inside: finish it for yourself
 
 It remembers for you from the first evening. To make it remember your way, talk to its Claude Code agent: a Sunday list of promises, the text behind a link, a shelf for recipes.
 
