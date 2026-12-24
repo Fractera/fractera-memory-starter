@@ -37,13 +37,50 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-long-term-memory-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-long-term-memory-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-mem0-and-zep) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the long-term memory starter does
+## What the long-term memory starter solves
+
+Tell a chat something important, and next week you tell it again. The memory of a chat service stays with that service. This one stays with you, works for all your agents and shows where it knows a thing from.
+
+In spring you mention a dentist your friend praises. In autumn you ask "who was that dentist?" and get the name, the day you said it and the message it came from.
+
+## What is new
+
+- **One phrase, four stores.** A row, a vector, a node in the graph and the original file answer four different kinds of question.
+- **The model reads once.** Later questions go through your own stores, with one model call at most.
+- **Evidence in every answer.** Date, source and certainty, so you can check it.
+- **Reminders by the clock,** with no model awake.
+
+## Why every Fractera server has it
+
+An agent is worth having when it knows you after a month. Such memory cannot live inside one app, so it is a service of the node with a closed space for each app and a view of everything for you.
+
+## What is inside
+
+- Reading: OpenAI gpt-6-luna with your key, or Claude on your subscription. Takes the facts out, one call for an entry.
+- Voice: OpenAI whisper-1. Turns a voice note into text.
+- Rows: the SQLite database. Who, when, every message and answer.
+- Meaning: the vector store, 384 numbers. Finds by sense, counted at home.
+- Links: the LightRAG graph. People, things, places.
+- Originals: the file storage, private. Photos, PDFs, recordings.
+- Calendar: its own clock. Reminders, once or repeated.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /v1/remember` | a text, files, a time for a reminder | what was understood and kept |
+| `POST /v1/recall` | a question in any words | the answer, its objects, certainty, a number for feedback |
+| `POST /v1/feedback` | the number of an answer and a remark | a correction kept beside it |
+| `GET /v1/journal` | the key | what the memory did, step by step |
+| `GET /v1/contract` | the key | the exact description of all of this, made from the code |
+
+## What you get
 
 - **Keeps what you send:** a phrase, a photo, a PDF, a voice note.
 - **Finds by meaning,** in any language, not by the exact word.
@@ -51,7 +88,20 @@
 - **Reminds at your minute.** «Tomorrow at 9 call mum» goes into its own calendar and arrives in your chat by itself, with no model.
 - **Separate spaces.** What was told to one app is not found through another. The main agent of the node sees them all.
 
-For example: in spring you mention a dentist your friend praises. In autumn you ask "who was that dentist?" and get the name, the day you said it and the message it came from.
+## Compared with Mem0 and Zep
+
+|  | This starter | Mem0 | Zep |
+|---|---|---|---|
+| Where the memory is | your computer | their cloud, or a server of yours | their cloud, enterprise options |
+| Price | none, plus the reading model | free with limits, then by usage or contract | free 10,000 credits, then from $125 a month |
+| Graph of links | inside | in the contract plan of the cloud | the core of the product |
+| Photos, PDFs, voice | yes | listed in its docs | not described on the page we read |
+| Works from Telegram at once | yes | to be built | to be built |
+| Certificates for auditors | none | in the contract plan | SOC 2 Type II, HIPAA |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+An API of memory for your own product: Mem0. Facts with a history and papers for auditors: Zep.
 
 ## How it works
 
