@@ -1,7 +1,7 @@
-# AI agent memory: keeps what you say and tells where it came from
+# Long-term memory starter for AI agents: remember, recall, remind
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect/ai-agent-memory"><img src="public/images/readme/ai-agent-memory.jpg" alt="Fractera | AI agent memory: keeps what you say and tells where it came from" width="880"></a>
+  <a href="https://fractera.ai/en/starters/memory"><img src="public/images/readme/memory-starter.jpg" alt="Fractera | Long-term memory starter for AI agents: remember, recall, remind" width="880"></a>
 </p>
 
 **Say «remember» today and «remind me about» in half a year.** This service is the deep memory of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node. You talk to it through your agent in Telegram, and it answers with the date, the source and how sure it is.
@@ -37,13 +37,13 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-long-term-memory-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the long-term memory starter does
 
 - **Keeps what you send:** a phrase, a photo, a PDF, a voice note.
 - **Finds by meaning,** in any language, not by the exact word.
@@ -51,11 +51,13 @@
 - **Reminds at your minute.** «Tomorrow at 9 call mum» goes into its own calendar and arrives in your chat by itself, with no model.
 - **Separate spaces.** What was told to one app is not found through another. The main agent of the node sees them all.
 
+For example: in spring you mention a dentist your friend praises. In autumn you ask "who was that dentist?" and get the name, the day you said it and the message it came from.
+
 ## How it works
 
 A model reads something new one time and takes the facts out of it. They are laid out over four services: the [database](https://github.com/Fractera/fractera-data-starter), the [vectors](https://github.com/Fractera/fractera-vectors-starter), the [graph](https://github.com/Fractera/fractera-graph-lightrag-starter) and the [files](https://github.com/Fractera/fractera-storage-starter). The reading is done by an OpenAI model with your key, or by Claude on your subscription when there is no key.
 
-More about it: [AI agent memory](https://fractera.ai/en/ai-workspace-architect/ai-agent-memory).
+The same starter told at length, with a call you can copy: [Long-term memory starter](https://fractera.ai/en/starters/memory). The idea behind it: [AI agent memory](https://fractera.ai/en/ai-workspace-architect/ai-agent-memory).
 
 ## Where it ends
 
