@@ -43,9 +43,7 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the long-term memory starter solves">
-
-## What the long-term memory starter solves
+## <img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the long-term memory starter solves">What the long-term memory starter solves
 
 Tell a chat something important, and next week you tell it again. The memory of a chat service stays with that service. This one stays with you, works for all your agents and shows where it knows a thing from.
 
@@ -60,17 +58,13 @@ In spring you mention a dentist your friend praises. In autumn you ask "who was 
 - **Evidence in every answer.** Date, source and certainty, so you can check it.
 - **Reminders by the clock,** with no model awake.
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
-
-## Why every Fractera server has it
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">Why every Fractera server has it
 
 An agent is worth having when it knows you after a month. Such memory cannot live inside one app, so it is a service of the node with a closed space for each app and a view of everything for you.
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
-
-## A Claude Code agent lives inside: finish it for yourself
+## <img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">A Claude Code agent lives inside: finish it for yourself
 
 It remembers for you from the first evening. To make it remember your way, talk to its Claude Code agent: a Sunday list of promises, the text behind a link, a shelf for recipes.
 
@@ -121,9 +115,7 @@ The facts about the others are from their own pages, 24 December 2026.
 
 An API of memory for your own product: Mem0. Facts with a history and papers for auditors: Zep.
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-memory.webp" alt="Fractera | How it works">
-
-## How it works
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-memory.webp" alt="Fractera | How it works">How it works
 
 A model reads something new one time and takes the facts out of it. They are laid out over four services: the [database](https://github.com/Fractera/fractera-data-starter), the [vectors](https://github.com/Fractera/fractera-vectors-starter), the [graph](https://github.com/Fractera/fractera-graph-lightrag-starter) and the [files](https://github.com/Fractera/fractera-storage-starter). The reading is done by an OpenAI model with your key, or by Claude on your subscription when there is no key.
 
@@ -138,17 +130,13 @@ The same starter told at length, with a call you can copy: [Long-term memory sta
 - It is not instant. Two answers we timed took 36 and 42 seconds.
 - The reading model works outside your computer: what you ask to remember is sent to OpenAI or Anthropic for that one reading.
 
-<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
-
-## How a native element differs from a custom one
+## <img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
-
-## Get it free
+## <img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
 
@@ -183,9 +171,7 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
-
-## What a new node starts with
+## <img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
 
